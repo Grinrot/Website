@@ -6,7 +6,10 @@ toggle?.addEventListener('click',()=>{
   toggle.setAttribute('aria-expanded',open);
 });
 
-nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>nav.classList.remove('open')));
+nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  toggle?.setAttribute('aria-expanded','false');
+}));
 
 const year=document.getElementById('year');
 if(year)year.textContent=new Date().getFullYear();
